@@ -6,7 +6,7 @@ export const timeToMinutes = (time) => {
 export const minutesToTime = (totalMinutes) => {
   const hours = Math.floor(totalMinutes / 60);
   const minutes = totalMinutes % 60;
-  return `${string(hours).padStart(2, "0")}:${String(minutes).padStart(2, "0")}`;
+  return `${String(hours).padStart(2, "0")}:${String(minutes).padStart(2, "0")}`;
 };
 
 export const isValidTimeRange = (startTime, endTime) => {
@@ -14,7 +14,7 @@ export const isValidTimeRange = (startTime, endTime) => {
 };
 
 export const getDayOfWeek = (date) => {
-  return new Date(`$(date)T00:00:00`).getDay();
+  return new Date(`${date}T00:00:00`).getDay();
 };
 
 

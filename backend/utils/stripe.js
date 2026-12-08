@@ -9,5 +9,5 @@ export const getStripe = () => {
 };
 
 export const toStripeAmount = (price) => {
-  return math.round(Number(price || 0) * 100);
+  return Math.round(Number(price || 0) * 100);
 };

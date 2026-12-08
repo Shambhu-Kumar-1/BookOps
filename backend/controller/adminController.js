@@ -4,7 +4,6 @@ import Booking from "../models/Booking.js";
 import user from "../models/user.js";
 import walletTransaction from "../models/walletTransaction.js";
 import Withdrawal from "../models/withdrawal.js";
-import { admin } from "googleapis/build/src/apis/admin/index.js";
 
 const createAdminToken = (email) => {
   return jwt.sign({ email, role: "admin" }, process.env.JWT_SECRET, {
@@ -12,7 +11,7 @@ const createAdminToken = (email) => {
   });
 };
 
-const terminalWithdrawalstatus = ["paid", "rejected"];
+const terminalWithdrawalStatuses = ["paid", "rejected"];
 const sumByKey = (rows) =>
   rows.reduce((acc, row) => ({ ...acc, [row._id]: row.total }), {});
 
@@ -132,7 +131,7 @@ const getAdminSummary = async () => {
 
 const isAdminPasswordValid = async (password) => {
   if (process.env.ADMIN_PASSWORD_HASH) {
-    return bcrypt.compare(password, process.env, ADMIN_PASSWORD_HASH);
+    return bcrypt.compare(password, process.env.ADMIN_PASSWORD_HASH);
   }
 
   return password === process.env.ADMIN_PASSWORD;
@@ -174,7 +173,7 @@ export const loginAdmin = async (req, res) => {
 export const getAdminDashboard = async (req, res) => {
   try {
     const [users, summary, withdrawals, recentBookings] = await Promise.all([
-      User.find()
+      user.find()
         .select("name email businessName slug payoutDetails createdAt")
         .sort({ createdAt: -1 })
         .limit(100),
@@ -222,13 +221,13 @@ export const updateWithdrawalStatus = async (req, res) => {
     }
 
     if (status === "rejected" && withdrawal.status !== "rejected") {
-      const existingReversal = await WalletTransaction.findOne({
+      const existingReversal = await walletTransaction.findOne({
         withdrawalId: withdrawal._id,
         type: "withdrawal_reversal",
       });
 
       if (!existingReversal) {
-        await WalletTransaction.create({
+        await walletTransaction.create({
           userId: withdrawal.userId,
           withdrawalId: withdrawal._id,
           type: "withdrawal_reversal",

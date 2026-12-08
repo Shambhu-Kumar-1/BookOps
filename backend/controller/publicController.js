@@ -3,7 +3,7 @@ import Service from "../models/Service.js";
 import user from "../models/user.js";
 import { buildCustomerCalendarUrl } from "../utils/calendarLink.js";
 import { createBookingCalendarEvent } from "../utils/googlecalendar.js";
-import { sendBookingNotification } from "../utils/bookingNotifications.js";
+import { sendBookingNotification } from "../utils/bookingnotifications.js";
 import { requestEmailOtp, verifyEmailOtp } from "../utils/emailOtp.js";
 import { generateSlot } from "../utils/slotGenerator.js";
 import { getStripe, toStripeAmount } from "../utils/stripe.js";
@@ -27,7 +27,7 @@ const toPublicBusiness = (business) => ({
   googleCalendarConnected: business.googleCalendarConnected,
 });
 
-const holdWindowStart = () => Date(Date.now() - 30 * 60 * 1000);
+const holdWindowStart = () => new Date(Date.now() - 30 * 60 * 1000);
 
 const findActiveSlotBooking = ({ userId, date }) => {
   return Booking.find({
@@ -96,7 +96,7 @@ export const getPublicSlots = async (req, res) => {
 export const requestPublicBookingOtp = async (req, res) => {
   try {
     const { customerEmail } = req.body;
-    const normalizedEmail = customerEmail?.toLowercase().trim();
+    const normalizedEmail = customerEmail?.toLowerCase().trim();
 
     if (!normalizedEmail) {
       return res.status(400).json({ message: "Customer email is required" });
@@ -104,7 +104,7 @@ export const requestPublicBookingOtp = async (req, res) => {
 
     const business = await getBusinessBySlug(req.params.slug);
     if (!business) {
-      returnres.status(404).json({ message: "Business not Found" });
+      return res.status(404).json({ message: "Business not Found" });
     }
 
     const result = await requestEmailOtp({
@@ -190,13 +190,13 @@ export const createPublicBooking = async (req, res) => {
       return res.status(404).json({ message: "Service not found" });
     }
 
-    const bookings = await findActiveSlotBookings({
+    const bookings = await findActiveSlotBooking({
       userId: business._id,
       date,
     });
 
     const hasConflict = bookings.some((booking) =>
-      timesOverlap(startTime, endTime, booking.startTime, booking.endTime),
+      timeOverlap(startTime, endTime, booking.startTime, booking.endTime),
     );
 
     if (hasConflict) {
@@ -352,7 +352,7 @@ const confirmPaidBooking = async ({ booking, business, service, session }) => {
   });
 
   const hasConflict = conflictingBookings.some((candidate) =>
-    timesOverlap(
+    timeOverlap(
       booking.startTime,
       booking.endTime,
       candidate.startTime,
@@ -449,7 +449,7 @@ export const getBookingStatus = async (req, res) => {
       }
 
       const [business, service] = await Promise.all([
-        User.findById(booking.userId),
+        user.findById(booking.userId),
         Service.findById(booking.serviceId),
       ]);
 
