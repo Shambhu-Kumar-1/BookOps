@@ -22,7 +22,16 @@ app.use(express.json());
 
 //DB
 
-connectDB();
+app.use(async (req, res, next) => {
+  if (req.path === "/") return next();
+  try {
+    await connectDB();
+    next();
+  } catch (error) {
+    console.error("MongoDB connection error:", error.message);
+    res.status(500).json({ message: "Database connection error", error: error.message });
+  }
+});
 
 //Routes
 
