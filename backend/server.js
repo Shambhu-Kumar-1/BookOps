@@ -51,6 +51,10 @@ server.on("error", (error) => {
   throw error;
 });
 
-server.listen(PORT, () => {
-  console.log(`server started on http://localhost:${PORT}`);
-});
+if (!process.env.VERCEL) {
+  server.listen(PORT, () => {
+    console.log(`server started on http://localhost:${PORT}`);
+  });
+}
+
+export default app;
