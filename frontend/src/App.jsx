@@ -1,18 +1,20 @@
+import { lazy, Suspense } from "react";
 import { Navigate, Route, Routes, useLocation } from "react-router-dom";
-import AdminDashboardPage from "./admin/AdminDashboard";
-import AdminLoginPage from "./admin/AdminLoginPage";
-import AuthPage from "./pages/AuthPage";
-import DashboardPage from "./pages/DashboardPage";
-import ProfilePage from "./pages/ProfilePage";
-import BookingPage from "./pages/BookingsPage";
-import BookingCancelledPage from "./pages/BookingCancelledPage";
-import BookingSuccesspage from "./pages/BookingSuccessPage";
-import AvailabilityPage from "./pages/AvailabilityPage";
-import Servicespage from "./pages/Servicespage";
-import PaymentsPage from "./pages/PaymentsPage";
-import PublicBookingPage from "./pages/PublicBookingPage";
-import TermsOfServicePage from "./pages/TermsOfServicePage";
-import PrivacyPolicyPage from "./pages/PrivacyPolicyPage";
+
+const AdminDashboardPage = lazy(() => import("./admin/AdminDashboard"));
+const AdminLoginPage = lazy(() => import("./admin/AdminLoginPage"));
+const AuthPage = lazy(() => import("./pages/AuthPage"));
+const DashboardPage = lazy(() => import("./pages/DashboardPage"));
+const ProfilePage = lazy(() => import("./pages/ProfilePage"));
+const BookingPage = lazy(() => import("./pages/BookingsPage"));
+const BookingCancelledPage = lazy(() => import("./pages/BookingCancelledPage"));
+const BookingSuccesspage = lazy(() => import("./pages/BookingSuccessPage"));
+const AvailabilityPage = lazy(() => import("./pages/AvailabilityPage"));
+const Servicespage = lazy(() => import("./pages/Servicespage"));
+const PaymentsPage = lazy(() => import("./pages/PaymentsPage"));
+const PublicBookingPage = lazy(() => import("./pages/PublicBookingPage"));
+const TermsOfServicePage = lazy(() => import("./pages/TermsOfServicePage"));
+const PrivacyPolicyPage = lazy(() => import("./pages/PrivacyPolicyPage"));
 
 
 const ProtectedRoute = ({ children }) => {
@@ -48,7 +50,14 @@ const PublicOnlyRoute = ({ children }) => {
 
 export default function App() {
   return (
-    <Routes>
+    <Suspense
+      fallback={
+        <div className="min-h-screen flex items-center justify-center text-sm text-slate-500">
+          Loading...
+        </div>
+      }
+    >
+      <Routes>
       <Route
         path="/"
         element={
@@ -122,6 +131,7 @@ export default function App() {
           </AdminProtectedRoute>
         }
       />
-    </Routes>
+      </Routes>
+    </Suspense>
   );
 }
