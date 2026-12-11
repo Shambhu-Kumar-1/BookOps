@@ -227,7 +227,7 @@ export default function AuthPage() {
               <div>
                 <p className={s.featureTitle}>Fast</p>
 
-                <p className={s.featureDesc}>Instent booking links</p>
+                <p className={s.featureDesc}>Instant booking links</p>
               </div>
             </div>
           </div>
