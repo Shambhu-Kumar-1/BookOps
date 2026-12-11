@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useState } from "react";
 import p5Image from "../assets/P5.png";
-import AppLayout from "../components/AppLayout";
+import AppLayout from "../components/appLayout";
 import { useToast } from "../context/ToastContext";
 import { listAvailability, saveAvailability } from "../api/availability";
 import {

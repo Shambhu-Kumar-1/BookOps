@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import p7Image from "../assets/P7.png";
-import AppLayout from "../components/AppLayout";
+import AppLayout from "../components/appLayout";
 import {
   listBookings,
   rescheduleBooking,

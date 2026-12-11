@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { useSearchParams } from "react-router-dom";
-import AppLayout from "../components/AppLayout";
+import AppLayout from "../components/appLayout";
 import { getMe, updateProfile } from "../api/auth";
 import { getGoogleConnectedUrl } from "../api/integration";
 import {

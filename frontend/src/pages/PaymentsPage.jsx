@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useMemo, useState } from "react";
 import p3Image from "../assets/P3.png";
 import { Link } from "react-router-dom";
-import AppLayout from "../components/AppLayout";
+import AppLayout from "../components/appLayout";
 import {
   getPaymentOverview,
   requestWithdrawal,

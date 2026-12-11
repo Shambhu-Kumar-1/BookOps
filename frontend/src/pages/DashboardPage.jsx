@@ -1,6 +1,6 @@
 import { Link } from "react-router-dom";
 import { useEffect, useMemo, useState } from "react";
-import AppLayout from "../components/AppLayout";
+import AppLayout from "../components/appLayout";
 import { getMe } from "../api/auth";
 import { listBookings } from "../api/bookings";
 import { getPaymentOverview } from "../api/payment";

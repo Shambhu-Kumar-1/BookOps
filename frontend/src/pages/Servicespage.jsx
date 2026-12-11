@@ -8,7 +8,7 @@ import C5 from "../assets/icons/C5.png";
 import C6 from "../assets/icons/C6.png";
 import C7 from "../assets/icons/C7.png";
 import C8 from "../assets/icons/C8.png";
-import AppLayout from "../components/AppLayout";
+import AppLayout from "../components/appLayout";
 import { useToast } from "../context/ToastContext";
 import {
   createService,
