@@ -2,6 +2,8 @@
 
 BookOps is a full-stack appointment booking and business management platform. Service providers can manage their profile, services, weekly availability, customer bookings, Stripe payments, Google Calendar sync, and wallet payouts, while customers can book and reschedule appointments through a public booking link.
 
+**Live Demo:** [https://bookops-frontend.vercel.app](https://bookops-frontend.vercel.app/)
+
 ## Tech Stack
 
 - **Frontend:** React 19, Vite, Tailwind CSS, React Router, Axios, Lucide React
